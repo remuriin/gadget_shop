@@ -8,6 +8,9 @@ class ShopPage extends StatefulWidget {
 }
 
 class _ShopPageState extends State<ShopPage> {
+  bool _isGridView = true;
+  final Set<String> _favorites = {};
+  final
 
 
   @override

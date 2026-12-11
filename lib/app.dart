@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'shop_page.dart';
 
 class GadgetShopApp extends StatelessWidget {
   const GadgetShopApp({super.key});
@@ -12,7 +13,7 @@ class GadgetShopApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.orange),
         useMaterial3: true,
       ),
-      home: ,
+      home: const ShopPage(),
     );
   }
 }
