@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../models/cart.dart';
+import '../models/product.dart';
 
 class ShopPage extends StatefulWidget {
   const ShopPage({super.key});
@@ -10,7 +12,7 @@ class ShopPage extends StatefulWidget {
 class _ShopPageState extends State<ShopPage> {
   bool _isGridView = true;
   final Set<String> _favorites = {};
-  final
+  final Cart _cart = Cart();
 
 
   @override

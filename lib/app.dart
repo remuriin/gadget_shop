@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'shop_page.dart';
+import 'screens/shop_page.dart';
 
 class GadgetShopApp extends StatelessWidget {
   const GadgetShopApp({super.key});
