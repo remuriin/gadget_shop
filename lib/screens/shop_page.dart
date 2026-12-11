@@ -15,6 +15,12 @@ class _ShopPageState extends State<ShopPage> {
   final Set<String> _favorites = {};
   final Cart _cart = Cart();
 
+  void _toggleViewMode() {
+    setState(() {
+      _isGridView = !_isGridView;
+    });
+  }
+
   void _addToCart(Product product) {
     setState(() {
       _cart.add(product);
@@ -34,7 +40,15 @@ class _ShopPageState extends State<ShopPage> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context)
+
+    // Widget body;
+    // if (_isGridView) {
+      //body = ProductGridView()
+    // } else {
+      //body = ProductListView()
+    // }
+
     return Scaffold(
       appBar: AppBar(
         title: Text('Gadget Shop'),
