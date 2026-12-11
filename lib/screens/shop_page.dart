@@ -24,7 +24,7 @@ class _ShopPageState extends State<ShopPage> {
 
   void _showDetails(Product product) {
     String price = formatPrice(product.price);
-
+    _showMessage('${product.name}: $price');
   }
 
   void _showMessage(String text) {
