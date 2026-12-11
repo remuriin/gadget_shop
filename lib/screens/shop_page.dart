@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/cart.dart';
 import '../models/product.dart';
+import '../utils/formatters.dart';
 
 class ShopPage extends StatefulWidget {
   const ShopPage({super.key});
@@ -14,6 +15,23 @@ class _ShopPageState extends State<ShopPage> {
   final Set<String> _favorites = {};
   final Cart _cart = Cart();
 
+  void _addToCart(Product product) {
+    setState(() {
+      _cart.add(product);
+    });
+    _showMessage('Added ${product.name} to cart');
+  }
+
+  void _showDetails(Product product) {
+    String price = formatPrice(product.price);
+
+  }
+
+  void _showMessage(String text) {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(SnackBar(content: Text(text)));
+  }
 
   @override
   Widget build(BuildContext context) {
