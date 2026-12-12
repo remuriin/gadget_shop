@@ -1,3 +1,5 @@
+//Icons: Material Icons, built into Flutter (Apache 2.0 license)
+// No outside imsges are used
 import 'package:flutter/material.dart';
 import '../models/product.dart';
 
