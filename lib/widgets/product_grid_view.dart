@@ -20,7 +20,44 @@ class ProductGridView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        int columns = (constraints.maxWidth / 200).floor();
+        if (columns < 2) {
+          columns = 2;
+        }
+        if (columns > 6) {
+          columns = 6;
+        }
+
+        return GridView.builder(
+          padding: EdgeInsets.all(20),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: columns,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            mainAxisExtent: 290,
+          ),
+          itemCount: products.length,
+          itemBuilder: (context, index) {
+            final product = products[index];
+            return ProductCard(
+              product: product,
+              isFavorite: isFavorite(product),
+              onFavoritePressed: () {
+                onFavoritePressed(product);
+              },
+              onAddToCart: () {
+                onAddToCart(product);
+              },
+              onTap: () {
+                onTap(product);
+              },
+            );
+          }
+        );
+      }
+    );
   }
 }
 
