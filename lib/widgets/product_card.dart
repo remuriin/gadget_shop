@@ -26,6 +26,18 @@ class ProductCard extends StatelessWidget {
       heartTooltip = 'Remove from wishlist';
     }
 
-    return const Placeholder();
+    return Card(
+      child: Column(
+        children: [
+          Text(product.name),
+          Text(product.description),
+          Text(formatPrice(product.price)),
+          IconButton(
+            icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
+            onPressed: ,
+          )
+        ],
+      ),
+    );
   }
 }
