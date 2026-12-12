@@ -20,6 +20,28 @@ class ProductListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return ListView.builder(
+      padding: const EdgeInsets.all(12),
+      itemCount: products.length,
+      itemBuilder: (context, index) {
+        final product = products[index];
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: ProductCard(
+            product: product,
+            isFavorite: isFavorite(product),
+            onFavoritePressed: () {
+              onFavoritePressed(product);
+            },
+            onAddToCart: () {
+              onAddToCart(product);
+            },
+            onTap: () {
+              onTap(product);
+            },
+          )
+        );
+      }
+    );
   }
 }
