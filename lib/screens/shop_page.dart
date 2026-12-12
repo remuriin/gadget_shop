@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../data/products_data.dart';
 import '../models/cart.dart';
 import '../models/product.dart';
 import '../utils/formatters.dart';
@@ -50,6 +51,11 @@ class _ShopPageState extends State<ShopPage> {
     _showMessage('${product.name}: $price');
   }
 
+  void _showCartSummary() {
+    String total = formatPrice(_cart.totalPrice);
+    _showMessage('Cart ${_cart.itemCount} items, total $total');
+  }
+
   void _showMessage(String text) {
     final messenger = ScaffoldMessenger.of(context);
     messenger.hideCurrentSnackBar();
@@ -57,23 +63,53 @@ class _ShopPageState extends State<ShopPage> {
   }
 
   @override
-  Widget build(BuildContext context)
+  Widget build(BuildContext context) {
+    IconData toggleIcon;
+    String toggleToolTip;
+    if (_isGridView) {
+      toggleIcon = Icons.view_list;
+      toggleToolTip = 'Show as list';
+    } else {
+      toggleIcon = Icons.grid_view;
+      toggleToolTip = 'Show as grid';
+    }
 
-    // Widget body;
-    // if (_isGridView) {
-      //body = ProductGridView()
-    // } else {
-      //body = ProductListView()
-    // }
+    Widget body;
+    if (_isGridView) {
+      body = ProductGridView(
+        products: productsData,
+        isFavorite: _isFavorite,
+        onFavoritePressed: _toggleFavorite,
+        onAddToCart: _addToCart,
+        onTap: _showDetails,
+      );
+    } else {
+      body = ProductListView(
+        products: productsData,
+        isFavorite: _isFavorite,
+        onFavoritePressed: _toggleFavorite,
+        onAddToCart: _addToCart,
+        onTap: _showDetails,
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(
         title: Text('Gadget Shop'),
         actions: [
-
-        ]
+          IconButton(
+            icon: Icon(toggleIcon),
+            tooltip: toggleToolTip,
+            onPressed: _toggleViewMode,
+          ),
+          CartButton(
+              itemCount: _cart.itemCount,
+              onPressed: _showCartSummary,
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
-      body: ,
+      body: body,
     );
   }
 }

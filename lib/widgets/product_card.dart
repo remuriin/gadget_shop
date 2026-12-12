@@ -5,11 +5,17 @@ import '../utils/formatters.dart';
 class ProductCard extends StatelessWidget {
   final Product product;
   final bool isFavorite;
+  final void Function() onFavoritePressed;
+  final void Function() onAddToCart;
+  final void Function() onTap;
 
   const ProductCard({
     super.key,
     required this.product,
     required this.isFavorite,
+    required this.onFavoritePressed,
+    required this.onAddToCart,
+    required this.onTap,
   });
 
   @override
@@ -34,7 +40,11 @@ class ProductCard extends StatelessWidget {
           Text(formatPrice(product.price)),
           IconButton(
             icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
-            onPressed: ,
+            onPressed: onFavoritePressed,
+          ),
+          IconButton(
+            icon: const Icon(Icons.add_shopping_cart),
+            onPressed: onAddToCart,
           )
         ],
       ),
