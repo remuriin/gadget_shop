@@ -33,20 +33,97 @@ class ProductCard extends StatelessWidget {
     }
 
     return Card(
-      child: Column(
-        children: [
-          Text(product.name),
-          Text(product.description),
-          Text(formatPrice(product.price)),
-          IconButton(
-            icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
-            onPressed: onFavoritePressed,
+      elevation: 2,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Stack(
+                children: [
+                  Container(
+                    height: 90,
+                    width: double.infinity,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: product.color.withAlpha(40),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(
+                      product.icon,
+                      size: 52,
+                      color: product.color,
+                      semanticLabel: product.name,
+                    ),
+                  ),
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    child: IconButton(
+                      icon: Icon(heartIcon, color: heartColor,),
+                      tooltip: heartTooltip,
+                      onPressed: onFavoritePressed,
+                    ),
+                  )
+                ],
+              ),
+              const SizedBox(height: 12,),
+              Text(
+                product.name,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 4,),
+              Text(
+                product.description,
+                style: textTheme.bodySmall,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 6,),
+              Row(
+                children: [
+                  const Icon(Icons.star, size: 16, color: Colors.amber),
+                  const SizedBox(width: 4),
+                  Text(
+                    product.rating.toStringAsFixed(1),
+                    style: textTheme.labelMedium,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      formatPrice(product.price),
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: primaryColor,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  IconButton.filledTonal(
+                    icon: const Icon(Icons.add_shopping_cart),
+                    tooltip: 'Add ${product.name} to cart',
+                    onPressed: onAddToCart,
+                  ),
+                ],
+              ),
+            ],
           ),
-          IconButton(
-            icon: const Icon(Icons.add_shopping_cart),
-            onPressed: onAddToCart,
-          )
-        ],
+        ),
       ),
     );
   }
